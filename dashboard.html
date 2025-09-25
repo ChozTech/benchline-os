@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Benchline</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0A2540 0%, #1E3A8A 100%);
+        }
+        .accent-teal {
+            color: #0FB5AE;
+        }
+        .bg-accent-teal {
+            background-color: #0FB5AE;
+        }
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white py-4 px-6 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-feather="trending-up" class="accent-teal"></i>
+                <span class="text-xl font-bold">Benchline</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm user-name">Welcome, User!</span>
+                <button onclick="logout()" class="px-4 py-2 rounded-lg border border-white hover:bg-white hover:text-gray-900 transition">Logout</button>
+            </div>
+</div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <div class="sidebar w-64 bg-white min-h-screen shadow-lg">
+            <div class="p-6">
+                <h3 class="font-semibold text-gray-600 mb-4">Navigation</h3>
+                <ul class="space-y-2">
+                    <li><a href="dashboard.html" class="flex items-center space-x-2 p-2 bg-blue-50 text-blue-600 rounded-lg"><i data-feather="home" class="w-4 h-4"></i><span>Dashboard</span></a></li>
+                    <li><a href="analysis.html" class="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg"><i data-feather="bar-chart-2" class="w-4 h-4"></i><span>Career Analysis</span></a></li>
+                    <li><a href="resume.html" class="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg"><i data-feather="upload" class="w-4 h-4"></i><span>Resume Upload</span></a></li>
+                    <li><a href="geography.html" class="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg"><i data-feather="map" class="w-4 h-4"></i><span>Geography</span></a></li>
+                    <li><a href="skills.html" class="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg"><i data-feather="award" class="w-4 h-4"></i><span>Skills Analysis</span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-8">
+            <!-- Welcome Section -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg mb-8">
+                <h1 class="text-3xl font-bold mb-2">Welcome to Your Career Dashboard</h1>
+                <p class="text-gray-600">Your personalized sales career intelligence platform</p>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-r from-blue-500 to-teal-500 text-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">Role Fit Score</p>
+                            <p class="text-3xl font-bold">82%</p>
+                        </div>
+                        <i data-feather="target" class="w-8 h-8"></i>
+                    </div>
+                    <p class="text-sm mt-2 opacity-90">SaaS SDR Alignment</p>
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">Expected OTE</p>
+                            <p class="text-3xl font-bold">$85K</p>
+                        </div>
+                        <i data-feather="dollar-sign" class="w-8 h-8"></i>
+                    </div>
+                    <p class="text-sm mt-2 opacity-90">Median Benchmark</p>
+                </div>
+
+                <div class="bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">Time to Promotion</p>
+                            <p class="text-3xl font-bold">18mo</p>
+                        </div>
+                        <i data-feather="trending-up" class="w-8 h-8"></i>
+                    </div>
+                    <p class="text-sm mt-2 opacity-90">SDR to AE Path</p>
+                </div>
+            </div>
+
+            <!-- Recent Activity & Recommendations -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4">Recent Activity</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
+                            <i data-feather="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <div>
+                                <p class="font-medium">Resume Analysis Complete</p>
+                                <p class="text-sm text-gray-600">2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-yellow-50 rounded-lg">
+                            <i data-feather="alert-circle" class="w-5 h-5 text-yellow-500"></i>
+                            <div>
+                                <p class="font-medium">Skills Gap Identified</p>
+                                <p class="text-sm text-gray-600">Yesterday</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-purple-50 rounded-lg">
+                            <i data-feather="star" class="w-5 h-5 text-purple-500"></i>
+                            <div>
+                                <p class="font-medium">New Career Match Found</p>
+                                <p class="text-sm text-gray-600">3 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4">Do Next</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 border border-gray-200 rounded-lg">
+                            <p class="font-medium">Complete Salesforce Trailhead</p>
+                            <p class="text-sm text-gray-600 mb-2">Increases conversion odds by 24%</p>
+                            <button class="text-sm bg-accent-teal text-white px-3 py-1 rounded">Start Learning</button>
+                        </div>
+                        <div class="p-4 border border-gray-200 rounded-lg">
+                            <p class="font-medium">Explore Austin, TX Opportunities</p>
+                            <p class="text-sm text-gray-600 mb-2">High demand for SaaS SDR roles</p>
+                            <button class="text-sm bg-accent-teal text-white px-3 py-1 rounded">View Map</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Check authentication
+        const user = localStorage.getItem('benchline_user');
+        if (!user) {
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        const userData = JSON.parse(user);
+        document.querySelectorAll('.user-name').forEach(el => {
+            el.textContent = userData.name || 'User';
+        });
+function logout() {
+            localStorage.removeItem('benchline_user');
+            window.location.href = 'index.html';
+        }
+        feather.replace();
+
+        // Create 3D chart for role fit
+        const roleFitCtx = document.createElement('canvas');
+        roleFitCtx.width = 300;
+        roleFitCtx.height = 300;
+        document.querySelector('.bg-gradient-to-r.from-blue-500.to-teal-500').appendChild(roleFitCtx);
+        
+        new Chart(roleFitCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Match', 'Gap'],
+                datasets: [{
+                    data: [82, 18],
+                    backgroundColor: ['#0FB5AE', '#E5E7EB'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false },
+                    datalabels: {
+                        color: '#fff',
+                        formatter: (value) => value + '%',
+                        font: { size: 24, weight: 'bold' }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+</script>
+</body>
+</html>
